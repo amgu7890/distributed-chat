@@ -1,0 +1,25 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & AI agent configs
+.vscode/
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Private / WIP docs
+INTERVIEW_NOTES.md
+API_DESIGN_AND_USER_FLOW.md
+ARCHITECTURE.md
+
+# OS / logs
+.DS_Store
+*.log
