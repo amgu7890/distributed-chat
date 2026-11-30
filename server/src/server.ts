@@ -6,6 +6,8 @@ import { prisma } from "./utils/db";
 import authRoutes from "./routes/auth.routes";
 import { authMiddleware } from "./middlewares/auth.middlewares";
 import conversationRoutes from "./routes/conversation.routes";
+import messageRoutes from "./routes/message.routes";
+import userRoutes from "./routes/user.routes";
 const app = express();
 app.use(
   cors({
@@ -18,6 +20,8 @@ app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/conversations", authMiddleware, conversationRoutes);
+app.use("/api/messages", authMiddleware, messageRoutes);
+app.use("/api/users", authMiddleware, userRoutes);
 
 const httpServer = http.createServer(app);
 

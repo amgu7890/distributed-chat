@@ -55,7 +55,8 @@ class MessageController {
   static async sendMessages(req: AuthRequest, res: Response) {
     try {
       const userId = req.userId!;
-      const conversationId = req.params.conversationId;
+      const { conversationId, content } = req.body as SendMessageInput;
+
       const member = await prisma.conversationParticipant.findUnique({
         where: {
           userId_conversationId: {
@@ -70,8 +71,35 @@ class MessageController {
           .status(403)
           .json({ message: "Not a member of this Conversation!" });
       }
+
+      const [message] = await prisma.$transaction([
+        prisma.message.create({
+          data: {
+            conversationId,
+            senderId: userId,
+            content,
+          },
+          include: {
+            sender: {
+              select: { id: true, username: true },
+            },
+          },
+        }),
+        prisma.conversation.update({
+          where: {
+            id: conversationId,
+          },
+          data: {
+            updatedAt: new Date(),
+          },
+        }),
+      ]);
+
+      return res.status(201).json({ message });
     } catch (err) {
       return res.status(500).json({ message: "Something went wrong" });
     }
   }
 }
+
+export default MessageController;
