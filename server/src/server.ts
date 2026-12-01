@@ -8,6 +8,7 @@ import { authMiddleware } from "./middlewares/auth.middlewares";
 import conversationRoutes from "./routes/conversation.routes";
 import messageRoutes from "./routes/message.routes";
 import userRoutes from "./routes/user.routes";
+import { connectRedis } from "./utils/redis";
 const app = express();
 app.use(
   cors({
@@ -29,6 +30,7 @@ async function startServer() {
   try {
     const PORT = process.env.PORT || 4000;
     await prisma.$connect();
+    await connectRedis();
     httpServer.listen(PORT, () => {
       console.log(`Server running on PORT : ${PORT}`);
     });
